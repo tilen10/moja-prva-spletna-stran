@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Okrepčevalnica Sigma – futuristični kulinarični laboratorij</title>
+  <!-- Pisave (Doto, Space Grotesk, Space Mono) iz Google Fonts; brez interneta se uporabijo rezervne pisave -->
+  <!-- Favicon: pikčasti "OS" (Okrepčevalnica Sigma) -->
+  <link rel="icon" id="favicon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;700&amp;family=Space+Grotesk:wght@400;500&amp;family=Space+Mono&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVIGACIJA: povezave (#id) skočijo na sekcije spodaj -->
+  <header id="glava">
+    <div class="okvir glava-vsebina">
+      <a href="#uvod" class="logo">Okrepčevalnica Sigma<span class="pika"></span></a>
+      <!-- Burger gumb: viden samo na telefonu (in samo z JavaScriptom) -->
+      <button type="button" class="burger" id="burger" aria-label="Odpri meni" aria-expanded="false" aria-controls="glavni-meni"><span></span><span></span><span></span></button>
+      <nav id="glavni-meni">
+        <ul class="meni">
+          <li><a href="#o-nas">O nas</a></li>
+          <li><a href="#specialitete">Specialitete</a></li>
+          <li><a href="#jedilni-list">Jedilni list</a></li>
+          <li><a href="#chefi">Naši chefi</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <!-- Gumb za svetlo/temno temo: deluje samo z JavaScriptom -->
+      <button type="button" class="tema samo-js" id="tema" aria-label="Preklopi svetlo ali temno temo" title="Svetla / temna tema"></button>
+    </div>
+  </header>
+
+  <!-- UVOD (HERO): platno (canvas) nariše JavaScript, brez njega ostane le pikčasto ozadje -->
+  <section id="uvod">
+    <canvas id="pike" aria-hidden="true"></canvas>
+    <div class="okvir uvod-vsebina">
+      <div class="uvod-besedilo">
+        <p class="status" id="status"><span class="pika"></span><span id="status-tekst">Torek–nedelja, 12.00–22.00</span></p>
+        <h1>Okrepčevalnica Sigma<span class="pika" title="Klikni me"></span></h1>
+        <p class="slogan"><em>Natančnost. Molekule. Čisti okus.</em></p>
+        <p>Kulinarični laboratorij prihodnosti, kjer odstranimo vse odvečno. Hrano oblikujemo z zvokom, tekočim dušikom in absolutno transparentnostjo sestavin.</p>
+        <a href="#specialitete" class="gumb">Poglej specialitete</a>
+      </div>
+      <img src="images/glavna-slika.jpg" alt="Futuristična molekularna jed na mat črnem krožniku z rdečimi svetlobnimi pikami" class="uvod-slika">
+    </div>
+  </section>
+
+  <!-- TRAK Z BESEDILOM (animira ga CSS) -->
+  <div class="trak" aria-hidden="true"><div class="trak-pas">Molekularna kuhinja <span class='pika mala'></span> Tekoči dušik <span class='pika mala'></span> Hidroponika <span class='pika mala'></span> Čisti minimalizem <span class='pika mala'></span> Molekularna kuhinja <span class='pika mala'></span> Tekoči dušik <span class='pika mala'></span> Hidroponika <span class='pika mala'></span> Čisti minimalizem <span class='pika mala'></span> Molekularna kuhinja <span class='pika mala'></span> Tekoči dušik <span class='pika mala'></span> Hidroponika <span class='pika mala'></span> Čisti minimalizem <span class='pika mala'></span> Molekularna kuhinja <span class='pika mala'></span> Tekoči dušik <span class='pika mala'></span> Hidroponika <span class='pika mala'></span> Čisti minimalizem <span class='pika mala'></span> </div></div>
+
+  <!-- O NAS -->
+  <section id="o-nas">
+    <div class="okvir o-nas-mreza">
+      <div>
+        <h2>O restavraciji</h2>
+        <p>Okrepčevalnica Sigma je <strong>futuristični kulinarični laboratorij</strong>, zasnovan na filozofiji čistega minimalizma. Odstranili smo vse nepotrebne okraske in obdržali le tisto, kar šteje: surovo fiziko okusa, teksturo in natančnost.</p>
+        <p>Vsaka sestavina ima svojo kodo izvora. Zelenjavo gojimo v lastnih vertikalnih hidroponskih stolpih, beljakovine pa obdelujemo s krio-zorenjem in natančno fermentacijo. Brez skrivalnic – skozi stekleno kuhinjo vidiš vsak korak priprave.</p>
+        <p>Namesto klasičnih štedilnikov uporabljamo vakuumske komore, ultrazvočne emulgatorje, 3D-tiskalnike za teksture in tekoči dušik pri −196 °C. Vsak krožnik je zasnovan kot kos industrijskega dizajna.</p>
+        <p>Prostor združuje mat črnino, brušen aluminij in <em>tiho, pikčasto svetlobo</em>. Pri nas ne gre le za obrok, ampak za nadgradjo tega, kar hrana sploh lahko je.</p>
+      </div>
+      <img src="images/ambient.jpg" alt="Notranjost futurističnega kulinaričnega laboratorija s stekleno kuhinjo in hidroponskimi stolpi" class="o-nas-slika">
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- JEDI: specialitete (kartice) in celoten jedilni list (tabela) v eni sekciji -->
+  <section id="specialitete">
+    <div class="okvir">
+      <h2 class="sredina">Naročila Preko spleta</h2>
+      <p class="sredina uvod-sekcije">Obrok v udobju doma</p>
+      <!-- STROJ ZA ODLOČANJE: deluje samo z JavaScriptom, zato je brez njega skrit -->
+      <div class="stroj samo-js" id="stroj">
+        <p class="stroj-naslov">Ne veš, kaj bi jedel?</p>
+        <div class="stroj-zaslon" id="stroj-zaslon" aria-live="polite">Pritisni gumb</div>
+        <button type="button" class="gumb" id="stroj-gumb">Presenetite me</button>
+      </div>
+
+      <div class="kartice">
+        <div class="kartica reveal">
+          <div class="kartica-slika">
+            <img src="images/jed1.jpg" alt="Plazma zrezek (1) · Zero-G">
+            <span class="oznaka">Meso</span>
+          </div>
+          <div class="kartica-besedilo">
+            <h3>Plazma zrezek (1) · Zero-G</h3>
+            <p>Zrezek, ki rahlo lebdi nad krožnikom in vibrira na frekvenci 432 Hz.</p>
+            <p class="cena">29,00 €</p>
+          </div>
+        </div>
+        <div class="kartica reveal">
+          <div class="kartica-slika">
+            <img src="images/jed2.jpg" alt="Kvantni špageti (2)">
+            <span class="oznaka">Testenine</span>
+          </div>
+          <div class="kartica-besedilo">
+            <h3>Kvantni špageti (2)</h3>
+            <p>Testenine, ki spreminjajo barvo glede na tvoje trenutno razpoloženje.</p>
+            <p class="cena">18,50 €</p>
+          </div>
+        </div>
+        <div class="kartica reveal">
+          <div class="kartica-slika">
+            <img src="images/jed3.jpg" alt="Neon sushi (0)">
+            <span class="oznaka">Ribe</span>
+          </div>
+          <div class="kartica-besedilo">
+            <h3>Neon sushi (0)</h3>
+            <p>Sushi, ki se sveti v temi in oddaja tiho brenčanje.</p>
+            <p class="cena">24,00 €</p>
+          </div>
+        </div>
+        <div class="kartica reveal">
+          <div class="kartica-slika">
+            <img src="images/jed4.jpg" alt="Kromirane kapsule">
+            <span class="oznaka">Predjed</span>
+          </div>
+          <div class="kartica-besedilo">
+            <h3>Kromirane kapsule</h3>
+            <p>Majhne kovinske kroglice, ki v ustih počijo v hladen dim.</p>
+            <p class="cena">13,50 €</p>
+          </div>
+        </div>
+        <div class="kartica reveal">
+          <div class="kartica-slika">
+            <img src="images/jed5.jpg" alt="Cyber Burger (2a)">
+            <span class="oznaka">Meso</span>
+          </div>
+          <div class="kartica-besedilo">
+            <h3>Cyber Burger (2a)</h3>
+            <p>Popolnoma črn burger z rdečim LED-jedrom, ki se nikoli ne ohladi.</p>
+            <p class="cena">14,00 €</p>
+          </div>
+        </div>
+        <div class="kartica reveal">
+          <div class="kartica-slika">
+            <img src="images/jed6.jpg" alt="Neuro-kocka (4)">
+            <span class="oznaka">Sladica</span>
+          </div>
+          <div class="kartica-besedilo">
+            <h3>Neuro-kocka (4)</h3>
+            <p>Prosojna kocka, ki ob dotiku jezika sproži val prijetne evforije in okus po vanilji.</p>
+            <p class="cena">7,00 €</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="jedilni-list" class="jedilni-list">
+        <h3>Jedilni List</h3>
+        <div class="tabela-okvir">
+          <table>
+            <tr><th>Jed</th><th>Kategorija</th><th>Opis</th><th>Cena</th></tr>
+          <tr><td>Hologramska juha</td><td>Predjed</td><td>Destilirana tema, lebdeči rezanci iz silikona, kapljice plazme</td><td>6,00 €</td></tr>
+          <tr><td>Kromirane kapsule</td><td>Predjed</td><td>Dehidrirana meglica, hologram pršuta, krio-sir, silicijev prah</td><td>13,50 €</td></tr>
+          <tr><td>Kvantni špageti (2)</td><td>Testenine</td><td>Fotonitke iz temne snovi, kroma-tartuf, oblak ionskega parmezana</td><td>18,50 €</td></tr>
+          <tr><td>Plazma zrezek (1) · Zero-G</td><td>Meso</td><td>Sintetični wagyu iz reaktorja, tekoča plazma, antimaterijska sol, prah meteorita</td><td>29,00 €</td></tr>
+          <tr><td>Cyber Burger (2a)</td><td>Meso</td><td>Karbonska štručka, 3D-tiskana beljakovina, lasersko dimljen sir, rdeči gel X</td><td>14,00 €</td></tr>
+          <tr><td>Neon sushi (0)</td><td>Ribe</td><td>Bioluminiscentni losos, radioaktivni riž iz orbite, fosforjev vasabi, jedilni neon</td><td>24,00 €</td></tr>
+          <tr><td>Laserski kalčki</td><td>Priloga</td><td>Mutirana mikroflora z Marsa, klorofilni gel, ionski kis</td><td>5,50 €</td></tr>
+          <tr><td>Neuro-kocka (4)</td><td>Sladica</td><td>Sinaptični gel, kristalizirana svetloba, jabolčni izotop, nevronski prah</td><td>7,00 €</td></tr>
+          <tr><td>Temni monolit (3)</td><td>Sladica</td><td>Stisnjen espresso iz črne luknje, kofeinski kristal, prah vanilijevega neona</td><td>6,50 €</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- CHEFI -->
+  <section id="chefi">
+    <div class="okvir">
+      <h2 class="sredina">Naši trije chefi</h2>
+      <p class="sredina uvod-sekcije">Za pulti laboratorija stojijo trije mojstri z zelo različnimi nadgradnjami.</p>
+      <div class="chefi">
+        <div class="chef reveal">
+          <img src="images/chef1.jpg" alt="Cyborg Chef Max, glavni kibernetski chef">
+          <h3>Cyborg Chef Max</h3>
+          <p class="vloga">Glavni kibernetski chef</p>
+          <p>Nekdanji glasbeni producent, ki je svoje mešalne mize zamenjal za ultrazvočne emulgatorje in bionsko roko z mikrometrsko natančnostjo. Z nevronskim vsadkom v realnem času uravnava frekvenco in temperaturo vsakega plazma zrezka.</p>
+        </div>
+        <div class="chef reveal">
+          <img src="images/chef2.jpg" alt="Neon Light Bradar, mojster bioluminiscence in testenin">
+          <h3>Neon Light Bradar</h3>
+          <p class="vloga">Mojster bioluminiscence in testenin</p>
+          <p>Njegova optična brada utripa v ritmu kulinaričnih reakcij, ko na svetlobni plošči sestavlja kvantne špagete in neon sushi. Specializiran je za jedilno svetlobo, fosforjeve omake in fotonske teksture, ki zažarijo v temi.</p>
+        </div>
+        <div class="chef reveal">
+          <img src="images/chef3.jpg" alt="Krio-chefinja Nova, specialistka za kriogeniko in sladice">
+          <h3>Krio-chefinja Nova</h3>
+          <p class="vloga">Specialistka za kriogeniko in sladice</p>
+          <p>V krio-komori pri −196 °C s tekočim dušikom spreminja pare in redke izotope v kromirane kapsule ter neuro-kocke. Njene sladice se ob dotiku jezika razblinijo v hladen dim in natančno odmerjen val okusa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="okvir kontakt-mreza">
+      <div>
+        <h2>Kontakt</h2>
+        <p><strong>Naslov:</strong> Olivna ulica 14</p>
+        <p class="telefon">041 234 567</p>
+        <p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Olivna+ulica+14" target="_blank" rel="noopener" class="gumb temen">Google Zemljevidi</a>
+          <a href="https://www.tripadvisor.com" target="_blank" rel="noopener" class="gumb temen">TripAdvisor</a>
+        </p>
+      </div>
+      <div class="ure">
+        <h3>Odpiralni čas</h3>
+        <ul>
+          <li><span>Torek–nedelja</span><span>12.00–22.00</span></li>
+          <li><span>Ponedeljek</span><span>zaprto</span></li>
+          <li><span>Rezervacije</span><span>po telefonu</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOGA -->
+  <footer id="noga">
+    <p class="noga-ime">Okrepčevalnica Sigma<span class="pika"></span></p>
+    <p>Olivna ulica 14 &middot; 041 234 567</p>
+    <p class="majhno">Šolski projekt pri informatiki</p>
+  </footer>
+
+  <!-- JavaScript: samo dodatki (animacije, status). Stran deluje tudi brez njega. -->
+  <script src="script.js"></script>
+</body>
+</html>
